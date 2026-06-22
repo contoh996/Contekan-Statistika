@@ -1,0 +1,167 @@
+
+<h2 class="sr-only">Referensi rumus dan simbol statistika untuk presentasi kelompok 13</h2>
+<style>
+#frt{padding:.5rem 0}
+.tb2{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1rem;padding-bottom:8px;border-bottom:.5px solid var(--color-border-tertiary)}
+.tbn{padding:5px 12px;font-size:12px;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:none;cursor:pointer;color:var(--color-text-secondary);font-family:inherit;line-height:1.4;white-space:nowrap}
+.tbn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.tbn.act{background:var(--color-background-primary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.tc{display:none}.tc.on{display:block}
+.fc{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:10px}
+.fch{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.fcs{font-family:var(--font-mono);font-size:14px;font-weight:500;padding:2px 10px;border-radius:4px;background:var(--color-background-info);color:var(--color-text-info)}
+.fcn{font-size:13px;font-weight:500}
+.fcq{font-size:12px;color:var(--color-text-secondary);margin-bottom:10px;display:flex;align-items:flex-start;gap:5px}
+.fcq i{color:var(--color-text-warning);font-size:14px;flex-shrink:0;margin-top:1px}
+.fb{display:block;text-align:center;padding:14px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:15px;font-family:var(--font-mono);margin-bottom:10px;line-height:2;overflow-x:auto}
+.rf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 2px;line-height:1.4}
+.rn{border-bottom:1.5px solid currentColor;padding:0 4px 1px;font-size:.85em;text-align:center;white-space:nowrap}
+.rd{padding:1px 4px 0;font-size:.85em;text-align:center}
+.cg{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
+.ck{font-family:var(--font-mono);font-weight:500;white-space:nowrap;color:var(--color-text-primary);padding:1px 0}
+.cv{color:var(--color-text-secondary);padding:1px 0}
+.ce{margin-top:8px;padding:7px 10px;border-radius:var(--border-radius-md);font-size:12px;background:var(--color-background-success);color:var(--color-text-success);line-height:1.6;font-family:var(--font-mono)}
+.st{width:100%;border-collapse:collapse;font-size:13px}
+.st th{text-align:left;padding:6px 10px;font-size:11px;font-weight:500;color:var(--color-text-secondary);border-bottom:.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.st td{padding:7px 10px;border-bottom:.5px solid var(--color-border-tertiary);vertical-align:top}
+.st tr:last-child td{border-bottom:none}
+.st tr:hover td{background:var(--color-background-secondary)}
+.ss{font-family:var(--font-mono);font-size:16px;font-weight:500}
+.sn{font-size:12px;color:var(--color-text-secondary);white-space:nowrap}
+.se{font-family:var(--font-mono);font-size:11px;color:var(--color-text-secondary)}
+</style>
+<div id="frt">
+  <div id="tb2" class="tb2"></div>
+  <div id="tc2"></div>
+</div>
+<script>
+const f=(n,d)=>`<span class="rf"><span class="rn">${n}</span><span class="rd">${d}</span></span>`;
+const D=[
+  {id:'d1',label:'Statistik deskriptif',items:[
+    {n:'Rata-rata (mean)',sym:'x̄',q:'Apa bedanya x̄ dengan μ (mu)?',
+     fml:`x̄ &nbsp;=&nbsp; ${f('1','n')} &times; &Sigma;x<sub>i</sub>`,
+     comps:[['x̄ (x-bar)','rata-rata sampel — dihitung dari data yang kita miliki'],['μ (mu)','rata-rata populasi — parameter, biasanya tidak bisa diketahui'],['x<sub>i</sub>','nilai data ke-i (tiap baris rumah)'],['n','jumlah data sampel → n = 1.460 rumah'],['Σ (sigma besar)','penjumlahan semua nilai xᵢ dari i=1 sampai n']],
+     ex:'x̄ SalePrice = $180.921 &nbsp;&bull;&nbsp; x̄ GrLivArea = 1.515 ft²'},
+    {n:'Variansi sampel',sym:'s²',q:'Kenapa pembaginya (n−1), bukan n?',
+     fml:`s² &nbsp;=&nbsp; ${f('&Sigma;(x<sub>i</sub>&minus;x̄)²','n &minus; 1')}`,
+     comps:[['s²','variansi sampel — ukuran sebaran data dalam satuan kuadrat'],['(x<sub>i</sub>−x̄)²','simpangan tiap nilai dari mean, dikuadratkan agar selalu positif'],['n−1','koreksi Bessel — tanpa ini, estimasi variansi populasi akan underestimate'],['pandas default','df.var() secara otomatis pakai ddof=1 → (n−1)']],
+     ex:'df.var() → s² SalePrice ≈ 6,31 × 10⁹'},
+    {n:'Standar deviasi sampel',sym:'s',q:'Apa bedanya s dengan σ? Kenapa pakai akar kuadrat?',
+     fml:`s &nbsp;=&nbsp; &radic;&thinsp;${f('&Sigma;(x<sub>i</sub>&minus;x̄)²','n &minus; 1')}`,
+     comps:[['s','std dev sampel — satuan sama dengan data asli (USD, ft², ruang)'],['σ (sigma)','std dev populasi — parameter, tidak dihitung dari sampel'],['Kenapa akar?','variansi s² satuannya kuadrat (USD²) — akar mengembalikan ke USD asli'],['s = √s²','standar deviasi adalah akar kuadrat dari variansi']],
+     ex:'s SalePrice = $79.443 → harga khas menyimpang ±$79.443 dari mean $180.921'}
+  ]},
+  {id:'d2',label:'Korelasi Pearson',items:[
+    {n:'Koefisien korelasi Pearson',sym:'r',q:'Apa bedanya r dengan R²? Tuliskan rumusnya!',
+     fml:`r &nbsp;=&nbsp; ${f('&Sigma;(x<sub>i</sub>&minus;x̄)(y<sub>i</sub>&minus;ȳ)','&radic;[&Sigma;(x<sub>i</sub>&minus;x̄)² &middot; &Sigma;(y<sub>i</sub>&minus;ȳ)²]')}`,
+     comps:[['r','koefisien korelasi Pearson — selalu antara −1 dan +1'],['Pembilang','kovarians X,Y: seberapa besar X dan Y bergerak bersama'],['Penyebut','normalisasi: r bebas dari satuan dan skala data'],['r = 0,7086','korelasi positif kuat → GrLivArea ↑ maka SalePrice ↑'],['r = 0,8255','sangat kuat → multikolinearitas! (GrLivArea & TotRmsAbvGrd)'],['r vs R²','r = kekuatan+arah; R² = proporsi variansi Y yang dijelaskan']],
+     ex:'df.corr() di pandas menggunakan Pearson secara default'},
+    {n:'Bentuk kovarians (equivalen)',sym:'Cov',q:'Apa itu kovarians? Bedanya dengan korelasi r?',
+     fml:`r &nbsp;=&nbsp; ${f('Cov(X,&thinsp;Y)','s<sub>X</sub> &middot; s<sub>Y</sub>')}`,
+     comps:[['Cov(X,Y)','kovarians: ukuran perubahan bersama X dan Y, belum ter-scale'],['s<sub>X</sub>, s<sub>Y</sub>','std dev X dan Y — dipakai untuk normalisasi ke rentang −1..+1'],['Perbedaan','kovarians bergantung skala; korelasi r sudah ter-scale → bisa dibandingkan'],['Equivalen','menghasilkan nilai r identik dengan formula Pearson di atas']],
+     ex:'Formula alternatif — nilai r sama persis dengan formula utama'}
+  ]},
+  {id:'d3',label:'Regresi linear',items:[
+    {n:'Model regresi linear sederhana',sym:'Ŷ',q:'Apa bedanya Ŷ (Y-hat) dengan Y biasa?',
+     fml:'Ŷ &nbsp;=&nbsp; a &nbsp;+&nbsp; bX',
+     comps:[['Ŷ (Y-hat)','nilai Y yang diprediksi oleh model — bukan nilai aktual nyata'],['Y (aktual)','nilai Y nyata dari data — bisa berbeda dari Ŷ'],['Residual = Y−Ŷ','error prediksi — makin kecil residual, makin baik model'],['a','intercept: nilai Ŷ ketika X = 0'],['b','slope: perubahan Ŷ per +1 satuan X'],['X','GrLivArea (ft²) — variabel independen / prediktor']],
+     ex:'Ŷ = 18.569 + 107,13 × GrLivArea &bull; X=1.500 ft² → Ŷ = $179.264'},
+    {n:'Slope (koefisien b)',sym:'b',q:'Rumus slope b itu apa? Apa hubungannya dengan r?',
+     fml:`b &nbsp;=&nbsp; ${f('&Sigma;(x<sub>i</sub>&minus;x̄)(y<sub>i</sub>&minus;ȳ)','&Sigma;(x<sub>i</sub>&minus;x̄)²')}`,
+     comps:[['Pembilang','kovarians X,Y — sama persis dengan pembilang rumus r'],['Penyebut','variansi X × (n−1): normalisasi terhadap sebaran X'],['Hubungan r & b','b = r × (s<sub>Y</sub> / s<sub>X</sub>)'],['b = 107,13','per +1 ft² GrLivArea → harga diprediksi naik $107,13']],
+     ex:'b = 107,13 → setiap tambah 1 ft² luas → harga naik $107,13'},
+    {n:'Intercept (a)',sym:'a',q:'Rumus intercept a itu apa? Cara hitung manual?',
+     fml:'a &nbsp;=&nbsp; ȳ &nbsp;&minus;&nbsp; b &sdot; x̄',
+     comps:[['ȳ','rata-rata SalePrice = $180.921'],['x̄','rata-rata GrLivArea = 1.515 ft²'],['b · x̄','107,13 × 1.515 ≈ $162.302'],['Verifikasi','a = 180.921 − 162.302 ≈ 18.569 ✓'],['Makna praktis','tidak bermakna — tidak ada rumah dengan GrLivArea = 0 ft²']],
+     ex:'a = ȳ − b&sdot;x̄ = 180.921 − (107,13 × 1.515) ≈ 18.569'},
+    {n:'Koefisien determinasi',sym:'R²',q:'Apa arti R²? Kenapa tidak ada di laporan?',
+     fml:'R² &nbsp;=&nbsp; r² &nbsp;&nbsp;<span style="font-size:12px;color:var(--color-text-secondary)">(berlaku untuk 1 variabel independen)</span>',
+     comps:[['R²','proporsi variansi Y yang dijelaskan X — 0 ≤ R² ≤ 1'],['r vs R²','r = arah + kekuatan linear; R² = seberapa baik model fit data'],['R² = 0,50','~50% variansi SalePrice dijelaskan GrLivArea saja'],['Cara hitung','model.score(X, y) — TIDAK ADA di laporan ini!'],['Regresi berganda','R² ≠ r² lagi — perlu formula SSR/SST']],
+     ex:'r = 0,7086 → R² = 0,7086² ≈ 0,50 ← WAJIB hafal, tidak ada di laporan!'}
+  ]},
+  {id:'d4',label:'Uji hipotesis',items:[
+    {n:'Perumusan hipotesis',sym:'H₀ / H₁',q:'Bedanya H₀ dan H₁? Kenapa pakai μ, bukan x̄?',
+     fml:'<span style="display:block">H<sub>0</sub> &nbsp;:&nbsp; &mu;<sub>1</sub> &nbsp;=&nbsp; &mu;<sub>2</sub></span><span style="display:block">H<sub>1</sub> &nbsp;:&nbsp; &mu;<sub>1</sub> &nbsp;&ne;&nbsp; &mu;<sub>2</sub></span>',
+     comps:[['H₀','hipotesis nol — tidak ada perbedaan (asumsi awal yang diuji)'],['H₁ / Ha','hipotesis alternatif — ada perbedaan yang signifikan'],['Kenapa μ?','kita menguji rata-rata populasi, bukan sampel — tujuannya generalisasi'],['μ₁, μ₂','rata-rata populasi ber-AC dan tanpa AC — bukan x̄ sampel'],['≠ (two-tailed)','menguji perbedaan ke dua arah (bisa μ₁ > μ₂ atau μ₁ < μ₂)']],
+     ex:'H₀ DITOLAK → p = 2,28×10⁻³⁷ &lt;&lt; &alpha; = 0,05'},
+    {n:"Welch's T-statistic",sym:'t',q:"Rumus T-test Welch itu apa? Bedanya dengan Student's T-test?",
+     fml:`t &nbsp;=&nbsp; ${f('x̄<sub>1</sub>&minus;x̄<sub>2</sub>',`&radic;(&thinsp;${f('s<sub>1</sub>²','n<sub>1</sub>')}&thinsp;+&thinsp;${f('s<sub>2</sub>²','n<sub>2</sub>')}&thinsp;)`)}`,
+     comps:[['Pembilang','selisih rata-rata dua kelompok'],['Penyebut','standar error dari selisih rata-rata'],["Student (equal_var=True)",'pakai s pooled, asumsi variansi sama'],['Welch (equal_var=False)','tidak asumsi variansi sama — lebih aman jika n₁ ≠ n₂'],['n₁=1.379, n₂=81','ukuran sangat berbeda → Welch wajib dipakai!']],
+     ex:'t = 17,27 → mean ber-AC berjarak 17,27× std error dari mean tanpa AC'},
+    {n:'Degrees of freedom (Welch)',sym:'df',q:'Apa itu degrees of freedom (df)? Cara menghitungnya?',
+     fml:`df &asymp; ${f('(v<sub>1</sub>+v<sub>2</sub>)²',`${f('v<sub>1</sub>²','n<sub>1</sub>&minus;1')} + ${f('v<sub>2</sub>²','n<sub>2</sub>&minus;1')}`)} &ensp;<span style="font-size:11px;color:var(--color-text-secondary)">v<sub>i</sub> = s<sub>i</sub>²/n<sub>i</sub></span>`,
+     comps:[['df','degrees of freedom — menentukan bentuk distribusi t yang digunakan'],["Student's df",'n₁+n₂−2 (lebih besar, lebih "percaya diri")'],['Welch df','mendekati min(n₁−1, n₂−1) = 80 — lebih konservatif'],['Efek df lebih kecil','distribusi lebih lebar → lebih susah reject H₀ → p-value lebih besar'],['scipy otomatis','ttest_ind(equal_var=False) menghitung df Welch secara otomatis']],
+     ex:'df Welch ≈ 80 ← mendekati kelompok terkecil (n₂−1 = 80)'}
+  ]}
+];
+
+const SYM=[
+  ['x̄','x-bar','Rata-rata sampel','$180.921 (SalePrice)'],
+  ['μ','mu','Rata-rata populasi (parameter)','μ₁ = semua rumah ber-AC'],
+  ['s','s','Std dev sampel','$79.443 (SalePrice)'],
+  ['σ','sigma','Std dev populasi (parameter)','Tidak dihitung dari sampel'],
+  ['s²','s-kuadrat','Variansi sampel','≈6,31×10⁹ (SalePrice)'],
+  ['n','n','Ukuran sampel','1.460 rumah'],
+  ['Σ','sigma besar','Penjumlahan semua nilai','Σxᵢ = total semua SalePrice'],
+  ['r','r','Koef. korelasi Pearson (−1≤r≤1)','0,7086 (GrLivArea–SalePrice)'],
+  ['R²','R-kuadrat','Proporsi variansi Y yang dijelaskan X','≈0,50 (tidak ada di laporan!)'],
+  ['α','alpha','Tingkat signifikansi / risiko Tipe I','0,05'],
+  ['H₀','H nol','Tidak ada perbedaan (asumsi awal)','μ₁ = μ₂'],
+  ['H₁','H satu','Ada perbedaan (yang ingin dibuktikan)','μ₁ ≠ μ₂ → terbukti!'],
+  ['p','p-value','Prob. mendapat data ini jika H₀ benar','2,28×10⁻³⁷'],
+  ['t','t-stat','Jarak mean dalam satuan std error','17,27'],
+  ['df','df','Degrees of freedom distribusi t','≈80 (Welch)'],
+  ['Ŷ','Y-hat','Nilai prediksi Y dari model','18.569 + 107,13X'],
+  ['a','a','Intercept (nilai Ŷ saat X = 0)','18.569'],
+  ['b','b','Slope (+1 unit X → perubahan Ŷ)','107,13 $/ft²'],
+  ['IQR','IQR','Q3 − Q1 (rentang 50% data tengah)','Terlihat di boxplot SalePrice']
+];
+
+const bar=document.getElementById('tb2');
+const con=document.getElementById('tc2');
+
+D.forEach((sec,i)=>{
+  const btn=document.createElement('button');
+  btn.className='tbn'+(i===0?' act':'');
+  btn.textContent=sec.label;
+  btn.dataset.t=sec.id;
+  bar.appendChild(btn);
+  const div=document.createElement('div');
+  div.className='tc'+(i===0?' on':'');
+  div.id=sec.id;
+  div.innerHTML=sec.items.map(it=>`
+    <div class="fc">
+      <div class="fch"><span class="fcs">${it.sym}</span><span class="fcn">${it.n}</span></div>
+      <div class="fcq"><i class="ti ti-help-circle" aria-hidden="true"></i><em>Dosen sering tanya: ${it.q}</em></div>
+      <div class="fb">${it.fml}</div>
+      <div class="cg">${it.comps.map(([k,v])=>`<span class="ck">${k}</span><span class="cv">${v}</span>`).join('')}</div>
+      <div class="ce">${it.ex}</div>
+    </div>`).join('');
+  con.appendChild(div);
+});
+
+const sb=document.createElement('button');
+sb.className='tbn';
+sb.textContent='Simbol kunci';
+sb.dataset.t='sym';
+bar.appendChild(sb);
+
+const sd=document.createElement('div');
+sd.className='tc';
+sd.id='sym';
+sd.innerHTML=`<table class="st">
+  <thead><tr><th>Simbol</th><th>Nama</th><th>Artinya</th><th>Dari laporan</th></tr></thead>
+  <tbody>${SYM.map(([s,n,a,e])=>`<tr><td class="ss">${s}</td><td class="sn">${n}</td><td>${a}</td><td class="se">${e}</td></tr>`).join('')}</tbody>
+</table>`;
+con.appendChild(sd);
+
+bar.addEventListener('click',e=>{
+  const btn=e.target.closest('.tbn');
+  if(!btn)return;
+  document.querySelectorAll('.tbn').forEach(b=>b.classList.remove('act'));
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('act');
+  const tc=document.getElementById(btn.dataset.t);
+  if(tc)tc.classList.add('on');
+});
+</script>
